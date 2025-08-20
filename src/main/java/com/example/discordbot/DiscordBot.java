@@ -62,7 +62,11 @@ public class DiscordBot extends ListenerAdapter {
     public void onSlashCommandInteraction(SlashCommandInteractionEvent event) {
     	EmbedBuilder embed = new EmbedBuilder();
     	
-    	
+
+        Button returnButton = Button.secondary("Return", "Return");
+        Button backButton = Button.secondary("Back", "Back");
+        
+        
         if (event.getName().equals("ping")) {
             event.reply("Pong!").queue();
         }
@@ -96,16 +100,15 @@ public class DiscordBot extends ListenerAdapter {
                 embed.setDescription(":x: Daily reward on cooldown! **(" + hours + "h " + minutes + "m " + seconds + "s)**");
                 embed.setColor(0x00FFFF);
 
-                event.replyEmbeds(embed.build()).queue();
+                event.replyEmbeds(embed.build())
+           	 	.addActionRow(returnButton, backButton)
+                .queue();
             } else {
                 // Allow claim
                 claimStorage.setLastClaim(userId, now);
 
                 embed.setDescription(":white_check_mark: You claimed your daily reward!");
                 embed.setColor(0x00FF00);
-
-                Button returnButton = Button.secondary("Return", "Return");
-                Button backButton = Button.secondary("Back", "Back");
              
              
                 event.replyEmbeds(embed.build())
